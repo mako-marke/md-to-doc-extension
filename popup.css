@@ -1,0 +1,212 @@
+:root {
+  color-scheme: light;
+  --cream: #fffaf2;
+  --cream-deep: #f7efdf;
+  --sage: #b9d4c2;
+  --sage-deep: #7ea08a;
+  --pink: #e8c2cb;
+  --lavender: #cfc7f4;
+  --ink: #5f5a67;
+  --shadow: 0 18px 40px rgba(143, 132, 160, 0.18);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 420px;
+  background:
+    radial-gradient(circle at top left, rgba(207, 199, 244, 0.45), transparent 34%),
+    radial-gradient(circle at top right, rgba(232, 194, 203, 0.4), transparent 28%),
+    var(--cream);
+  color: var(--ink);
+  font-family:
+    "Hiragino Sans",
+    "Yu Gothic UI",
+    "Noto Sans JP",
+    sans-serif;
+}
+
+.app {
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255, 252, 246, 0.96);
+  border: 1px solid rgba(185, 212, 194, 0.55);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hero__badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #7ea6ff, #8fc4ff);
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  box-shadow: 0 12px 24px rgba(126, 166, 255, 0.28);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--sage-deep);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.field-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sage-deep);
+}
+
+.editor {
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  border: 1px solid rgba(185, 212, 194, 0.8);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #fffdf9, var(--cream));
+  padding: 16px 18px;
+  font: 14px/1.7 "SFMono-Regular", "Menlo", "Consolas", monospace;
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.editor:focus {
+  outline: none;
+  border-color: #a9c8b4;
+  box-shadow:
+    0 0 0 4px rgba(185, 212, 194, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.button {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button--primary {
+  background: linear-gradient(135deg, var(--sage), var(--lavender));
+  color: #4f4a58;
+  box-shadow: 0 12px 24px rgba(185, 212, 194, 0.28);
+}
+
+.button--secondary {
+  background: #fff;
+  color: #8d7480;
+  border: 1px solid rgba(232, 194, 203, 0.9);
+  box-shadow: 0 10px 20px rgba(232, 194, 203, 0.18);
+}
+
+.status {
+  min-height: 42px;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #6f6878;
+  line-height: 1.5;
+}
+
+.status[data-tone="success"] {
+  background: rgba(185, 212, 194, 0.28);
+  color: #4f6d5a;
+}
+
+.status[data-tone="error"] {
+  background: rgba(232, 194, 203, 0.28);
+  color: #8b5f6b;
+}
+
+.preview {
+  margin-top: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.preview summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  font-weight: 700;
+  color: #7b7387;
+}
+
+.preview__content {
+  padding: 0 16px 16px;
+  line-height: 1.7;
+}
+
+.preview__content :first-child {
+  margin-top: 0;
+}
+
+.preview__content blockquote {
+  margin-left: 0;
+  padding-left: 14px;
+  border-left: 4px solid var(--lavender);
+  color: #746d80;
+}
+
+.preview__content code {
+  background: var(--cream-deep);
+  padding: 0.15em 0.4em;
+  border-radius: 8px;
+}
+
+.preview__content pre {
+  background: #fffdf8;
+  border: 1px solid rgba(207, 199, 244, 0.55);
+  border-radius: 16px;
+  padding: 14px;
+  overflow: auto;
+}
